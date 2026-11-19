@@ -19,5 +19,5 @@ urlpatterns = [
     path('libros/crear_libro', views.CrearLibro.as_view(), name='crear_libro'),
     path('libros/<int:pk>/editar_libro', views.ActualizarLibro.as_view(), name='editar_libro'),
     path('libros/<int:pk>/detalle_libro', views.DetalleLibro.as_view(), name='detalle_libro'),
-    path('libros/<int:pk>/deshabilitar_libro', views.CambiarEstadoLibro.as_view(), name='deshabilitar_libro')
+    path('libros/<int:pk>/eliminar_libro', views.EliminarLibro.as_view(), name='eliminar_libro')
 ]

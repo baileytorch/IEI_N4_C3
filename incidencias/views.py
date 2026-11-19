@@ -1,6 +1,6 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
-from django.views.generic import ListView,CreateView,UpdateView,DetailView
+from django.views.generic import ListView,CreateView,UpdateView,DetailView,DeleteView
 from django.urls import reverse_lazy
 from rest_framework import viewsets
 from django.http import JsonResponse
@@ -77,13 +77,6 @@ class DetalleLibro(DetailView):
     model = mod.Autor
     template_name = 'incidencias/libros/detalle_libro.html'
 
-class CambiarEstadoLibro(UpdateView):
-    form_class = fo.FormularioCambiarEstadoLibro
+class EliminarLibro(DeleteView):
     model = mod.Libro
-    
-    def form_valid(self, form):
-        self.object = form.save()
-        return redirect(self.request.META.get('HTTP_REFERER', '/'))
-
-    def form_invalid(self, form):
-        return redirect(self.request.META.get('HTTP_REFERER', '/'))
+    success_url = reverse_lazy('listado_libros')

@@ -120,8 +120,3 @@ class FormularioLibro(forms.ModelForm):
         self.fields['subgenero'].empty_label = str_opcion
         self.fields['edicion'].empty_label = str_opcion
         self.fields['biblioteca'].empty_label = str_opcion
-        
-class FormularioCambiarEstadoLibro(forms.ModelForm):
-    class Meta:
-        model = mo.Autor
-        fields = ['habilitado']
