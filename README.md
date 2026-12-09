@@ -1238,14 +1238,18 @@ Como buenos desarrolladores, ya debemos tener creado un repositorio para trabaja
         ```html
         {% if perms.mi_aplicacion.add_mimodelo %}
         <a href="{% url 'crear_mimodelo' %}">Nuevo</a>
-        {% endif %} {% if perms.mi_aplicacion.change_mimodelo %}
+        {% endif %} 
+        
+        {% if perms.mi_aplicacion.change_mimodelo %}
         <a href="{% url 'actualizar_mimodelo' mimodelo.pk %}">Editar</a>
-        {% endif %} {% if perms.mi_aplicacion.delete_mimodelo %}
+        {% endif %} 
+        
+        {% if perms.mi_aplicacion.delete_mimodelo %}
         <a href="{% url 'eliminar_mimodelo' mimodelo.pk %}">Eliminar</a>
         {% endif %}
         ```
 
-        También se puede comprobar un permiso en Python con request.user.has_perm("biblio_hub.view_autor").
+        También se puede comprobar un permiso en Python con request.user.has_perm("mi_aplicacion.add_mimodelo").
 
         > Importante: ocultar un enlace no protege la URL. Una persona podría escribir la dirección directamente en el navegador. La autorización debe aplicarse en la CBV o FBV (backend); la condición de la plantilla es solo una mejora de interfaz.
 
