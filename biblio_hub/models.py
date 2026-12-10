@@ -267,10 +267,10 @@ class Inventario(models.Model):
         verbose_name_plural = 'inventarios'
 
 class Usuario(AbstractUser):
-    rut = models.CharField("RUT",max_length=12,null=False,blank=False)
+    rut = models.CharField("RUT",max_length=12,null=True,blank=True)
     telefono = models.CharField(str_telefono,max_length=15,null=True,blank=True)
     nacionalidad = models.ForeignKey(Pais,on_delete=models.CASCADE,null=True,blank=True)
-    fecha_nacimiento = models.DateField(str_fecha_nac,null=False,blank=False)
+    fecha_nacimiento = models.DateField(str_fecha_nac,null=True,blank=True)
     direccion = models.ForeignKey(Direccion,on_delete=models.CASCADE,null=True,blank=True)
     biblioteca = models.ForeignKey(Biblioteca,on_delete=models.CASCADE,null=False,blank=False,default=1)
     created_at = models.DateTimeField(str_fecha_creacion,auto_now_add=True)
