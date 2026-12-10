@@ -1256,6 +1256,59 @@ Como buenos desarrolladores, ya debemos tener creado un repositorio para trabaja
         > La autenticación comprueba quién es el usuario; la autorización comprueba qué puede hacer.
         > SessionAuthentication de Django REST Framework se relaciona con la autenticación de solicitudes de una API, pero por sí sola no protege las vistas HTML ni reemplaza PermissionRequiredMixin o permission_required.
 
+23. ## Comunicación Externa con nuestra App
+
+    Generalmente, cuando trabajamos con API's, estas disponen una guía que permite conocer los endpoints, o *métodos disponibles*, para recibir las solicitudes enviadas al servidor, es lo que se conoce como *DOCUMENTACIÓN DE API*.
+    - El primer paso será instalar la librería necesaria para generar la documentación de la API, drf-yasg, *Yet Another Swagger Generator*, ejecutando el comando:
+
+      ```
+      pip install drf-yasg
+      ```
+
+    - Una vez instalada la librería, debemos agregarla a la lista de *INSTALLED_APPS* de *settings.py*:
+
+      ```
+      INSTALLED_APPS = [
+          ...
+          'drf_yasg'
+      ]
+      ```
+    
+    - En cuanto a código, sólo falta agregar los elementos necesarios en las rutas de Django para generar la documentación:
+      - Agregar las dependencias de la librería.
+      - Configurar la información de la documentación, usando el método get_schema_view(), que incluye, entre otros, la siguiente información:
+        - *title*: Título que tendrá la documentación, *OBLIGATORIO*.
+        - *default_version*: Versión por defecto de la documentación, *OBLIGATORIO*.
+        - *description*: Descripción de la API, *NO OBLIGATORIO*.
+        - *contact*: Objeto de la librería *openapi*, información del creador de la API, puede incluír información de contacto, *NO OBLIGATORIO*.
+      - Generar los endpoints dónde se podrá revisar la documentación, una vez que sea generada. drf-yasg construye el esquema a partir de las rutas y vistas de la API cuando se solicita la documentación.
+
+      ```
+      from drf_yasg import openapi
+      from drf_yasg.views import get_schema_view
+
+      vista_esquema = get_schema_view(
+        openapi.Info(
+          title='Documentación API Mi Aplicación',
+          default_version='v1.0.0',
+          description="Descripción general de los endpoints disponibles en Mi Aplicación",
+          contact=openapi.Contact(name='Nombre Desarrollador', email='correo_desarrollador@correo.com')
+          ),
+        public=True
+      )
+
+      urlpatterns = [
+          path('admin/', admin.site.urls),
+          ...
+          path("swagger/", vista_esquema.with_ui("swagger"), name="swagger"),
+          path("redoc/", vista_esquema.with_ui("redoc"), name="redoc"),
+      ]
+      ```
+    > Hay 2 estándares para documentación de API, *SWAGGER* y *REDOC*. Swagger permite probar las operaciones desde el navegador. ReDoc presenta los endpoints y sus parámetros de forma navegable y más ordenada, pero para enviar solicitudes resulta más práctico Swagger.
+
+    - Ahora que ya se ha generado toda la estructura para trabajar con la documentación de API, debemos iniciar el servidor y acceder a las rutas que acabamos de definir:
+      - http://127.0.0.1:8000/swagger/ para la documentación en formato Swagger.
+      - http://127.0.0.1:8000/redoc/ para la documentación en formato Redoc.
 ---
 
 ## Crear un Usuario Admin de Django

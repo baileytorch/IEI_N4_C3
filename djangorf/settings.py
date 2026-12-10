@@ -41,6 +41,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'rest_framework',
     'biblio_hub',
+    'drf_yasg'
 ]
 
 MIDDLEWARE = [
